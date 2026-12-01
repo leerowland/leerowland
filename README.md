@@ -20,9 +20,11 @@ Detection logic is isolated from the camera code so it can be tested without har
 
 MSc project. A handheld device which helps blind and visually impaired people locate and reach objects around them, using vibration rather than audio to convey where an object is. An OAK-D Lite camera runs a YOLO model on its onboard Myriad X VPU to detect target objects, and a Raspberry Pi translates those detections into directional haptic feedback through a custom PCB using DRV2605L drivers and a TCA9548A I2C multiplexer, hand soldered.
 
+Inference runs on the camera itself rather than the Pi, keeping latency low enough for continuous guidance. Evaluation with blindfolded participants surfaced two limitations. Vibration bled between motors mounted on the same grip, making directions harder to distinguish than they should have been, and the stereo depth sensing proved unreliable at the edge of frame and slow enough on edge hardware to become a usability bottleneck.
+
 **[European Cities Classification](https://github.com/leerowland/european-cities-classification)**
 
-Three models with identical architecture on a five city street scene classification task, testing whether colour matters and whether a network pretrained on audio spectrograms transfers to images. The audio-pretrained EfficientAT reached 57% against a 20% baseline, and Grad-CAM showed why. It attended to horizontal banding and texture where the visual model attended to edges and structural geometry, matching what each was pretrained to find. Data was split at GPS sequence level and filtered for ego-vehicle content, panoramic distortion and lens glare, so the models could not learn capture artefacts instead of cities.
+Group project. Three models with identical architecture on a five city street scene classification task, testing whether colour matters and whether a network pretrained on audio spectrograms transfers to images. The audio-pretrained EfficientAT reached 57% against a 20% baseline, and Grad-CAM showed why. It attended to horizontal banding and texture where the visual model attended to edges and structural geometry, matching what each was pretrained to find. Data was split at GPS sequence level and filtered for ego-vehicle content, panoramic distortion and lens glare, so the models could not learn capture artefacts instead of cities.
 
 **[Texas Bridge Condition Regression](https://github.com/leerowland/texas-bridge-condition-regression)**
 
