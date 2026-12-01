@@ -36,6 +36,18 @@ Sentiment analysis with spaCy and TextBlob, with a written evaluation of where l
 
 ---
 
+## Published models and datasets
+
+**[Hand-ILS YOLO model](https://huggingface.co/LeeRowland1996/hand-ils-yolo26n-rvc2)**
+
+YOLOv26n detector trained by transfer learning for the H-ILS device, converted through ONNX to RVC2 for inference on a Myriad X VPU. Published with the training data and with a separate stress-test set captured through the device's own optics.
+
+**[Folded Cane Dataset](https://huggingface.co/datasets/LeeRowland1996/folded_cane_dataset)**
+
+450 labelled images released under CC BY 4.0. Built because no open training data existed for folded canes, which is a core object class for assistive-living detection and one a blind user is likely to need to locate.
+
+---
+
 ## Technical background
 
 Python, PyTorch, scikit-learn, OpenCV, numpy, pandas
