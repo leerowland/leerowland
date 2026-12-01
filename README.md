@@ -1,38 +1,49 @@
-### Hi, I'm Samuel 👋
+## Samuel Edwards
 
-I've recently finished my MSc in Data Science & AI, and I'm looking for roles in **Computer Vision, Machine Learning, or Physical AI**. I like projects that live at the intersection of software and hardware — training a model is only half the job if it never has to run on real, constrained silicon.
-
----
-
-### 🔭 Currently building
-
-**Assistive Navigation Wearable** — a haptic guidance device for visually impaired users. An OAK-D Lite camera runs a YOLO model directly on its onboard Myriad X VPU to detect target objects, and a Raspberry Pi translates detections into directional haptic feedback via a custom PCB (DRV2605L haptic drivers, TCA9548A I2C multiplexer, hand-soldered). Hardware build is complete — current focus is formal evaluation of navigation performance and reducing end-to-end latency.
-
-→ [View the repo](https://github.com/leerowland/hand-ils-haptic-navigation)
+MSc Data Science & AI (Distinction), Queen Mary University of London. I work on computer vision running on constrained hardware, where the model is only part of the problem and getting it to run reliably on the device is the rest. Most of my work keeps image processing on-device, for latency and privacy. Looking for roles in computer vision, machine learning or physical AI.
 
 ---
 
-### 🎓 Project highlights
+## Current work
 
-| Project | Description |
-|---|---|
-| **[Assistive Navigation Wearable](https://github.com/leerowland/hand-ils-haptic-navigation)** | End-to-end pipeline: YOLO model conversion → on-device inference → real-time haptic navigation logic. Custom hardware + embedded Linux. |
-| **[Neural Networks Group Project](https://github.com/leerowland/european-cities-classification)** | Compared MobileNetV3 (RGB/greyscale) against an audio-pretrained model (EfficientAT) on a 5-city street-scene classification task, using Grad-CAM to explain what each model actually attended to. (77% mark) |
-| **[Statistical Analysis Project](https://github.com/leerowland/texas-bridge-condition-regression)** | Applied statistics coursework. *(80% mark)* |
-| **[Sentiment Analysis — Amazon Reviews](https://github.com/leerowland/amazon-review-sentiment-analysis)** | NLP sentiment analysis with spaCy/TextBlob; includes a written evaluation of where lexicon-based sentiment models fail (stop-word handling, lack of context) rather than just reporting scores. |
+**[Motion Detection Camera](https://github.com/leerowland/motion-cam)**
 
----
+An on-device motion detecting camera on a Raspberry Pi Zero 2 W. Frame differencing on a low resolution YUV stream triggers H.264 recording from a second stream, with exposure and white balance locked after startup so the camera's own auto adjustments do not register as motion. No footage or frame data leaves the device.
 
-### 🛠️ Skills
-
-**Languages & ML:** Python, PyTorch, scikit-learn, spaCy
-**Embedded & Hardware:** Raspberry Pi, embedded Linux, OAK-D/DepthAI, PCB design & soldering, I2C
-**Data:** Statistical analysis, NLP, computer vision
-
-Comfortable working from unfamiliar or sparse SDK/hardware documentation, and increasingly work in an engineering/architecture-led way — using AI-assisted tools deliberately to move faster while owning the system design and debugging.
+Detection logic is isolated from the camera code so it can be tested without hardware, with pytest coverage, GitHub Actions CI and a linter running on every push. Containerised and verified on both a Pi Zero 2 W and a Pi 5 with different camera optics.
 
 ---
 
-### 📫 Get in touch
+## Earlier projects
+
+**[H-ILS, Hand Instrument Landing System](https://github.com/leerowland/hand-ils-haptic-navigation)**
+
+MSc project. A handheld device which helps blind and visually impaired people locate and reach objects around them, using vibration rather than audio to convey where an object is. An OAK-D Lite camera runs a YOLO model on its onboard Myriad X VPU to detect target objects, and a Raspberry Pi translates those detections into directional haptic feedback through a custom PCB using DRV2605L drivers and a TCA9548A I2C multiplexer, hand soldered.
+
+**[European Cities Classification](https://github.com/leerowland/european-cities-classification)**
+
+Compared MobileNetV3 on RGB and greyscale against an audio-pretrained model, EfficientAT, on a five city street scene classification task. Used Grad-CAM to show what each model actually attended to rather than reporting accuracy alone.
+
+**[Texas Bridge Condition Regression](https://github.com/leerowland/texas-bridge-condition-regression)**
+
+Linear regression on around 34,000 Texas Department of Transportation records, predicting bridge condition from age, traffic volume, truck proportion, material and design. Age dominated, traffic volume and truck proportion turned out negligible. Written as a report for a corrosion specialist rather than a technical reader, so it explains the assumptions behind every transformation and what each metric actually means.
+
+**[Amazon Review Sentiment Analysis](https://github.com/leerowland/amazon-review-sentiment-analysis)**
+
+Sentiment analysis with spaCy and TextBlob, with a written evaluation of where lexicon-based models fail, including stop-word handling and lack of context, rather than only reporting scores.
+
+---
+
+## Technical background
+
+Python, PyTorch, scikit-learn, OpenCV, numpy, pandas
+
+Raspberry Pi, Hailo, embedded Linux, systemd, OAK-D and DepthAI, PCB design and soldering, I2C
+
+Git, pytest, GitHub Actions, Docker
+
+Most of this work has involved building against hardware and SDK documentation that is sparse or newer than any write-up of it.
+
+---
 
 [LinkedIn](https://www.linkedin.com/in/samuellredwards/)
